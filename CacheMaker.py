@@ -1,7 +1,9 @@
 import os
+import re
 from datetime import datetime
 
 # Configuration
+CACHE_VERSION = "v7"
 EXCLUDED_DIRS = {'.venv', '.git', 'noneed'}
 EXCLUDED_EXTENSIONS = {
     '.bat', '.txt', '.exe', '.mp4', '.py', '.bak', '.zip',
@@ -44,7 +46,7 @@ def create_manifest():
     with open(manifest_path, 'w', encoding='utf-8') as f:
         # Write header
         f.write("CACHE MANIFEST\n")
-        f.write("# v6\n")
+        f.write(f"# {CACHE_VERSION}\n")
         f.write(f"# Generated on {datetime.now()}\n\n")
         f.write("CACHE:\n")
         for entry in cached_entries:
@@ -54,7 +56,19 @@ def create_manifest():
         f.write("\nNETWORK:\n")
         f.write("*\n")
 
-    print(f"Successfully created {OUTPUT_FILE}")
+    index_path = os.path.join(root_dir, 'index.html')
+    with open(index_path, 'r', encoding='utf-8') as f:
+        html = f.read()
+    updated = re.sub(
+        r'(<span class="cache-ver" id="cache-ver">cache )v\d+(</span>)',
+        lambda m: m.group(1) + CACHE_VERSION + m.group(2),
+        html,
+    )
+    if updated != html:
+        with open(index_path, 'w', encoding='utf-8') as f:
+            f.write(updated)
+
+    print(f"Successfully created {OUTPUT_FILE} ({CACHE_VERSION})")
     print(f"Excluded folders: {', '.join(EXCLUDED_DIRS)}")
 
 

@@ -33,7 +33,7 @@ No neon, no purple/blue glow, no competing UI accent.
 
 ## 5. Layout
 - Fixed viewport with `overflow: hidden` and a centered **3:2 (1.5:1)** frame bounded by one hairline, so wider screens gain side margins instead of stretching and the page never scrolls; only `#console` scrolls internally.
-- Header holds `wobkot` + muted `by Tenzo77` on the left and the status line on the right.
+- Header holds `wobkot` + muted `by Tenzo77` on the left and the status line plus muted `cache vN` on the right (`N` comes from `CACHE_VERSION` in `CacheMaker.py`, which keeps `wobkot.cache` and the label in sync).
 - Below it a two-zone flex row: a `32%` left info rail (heading with firmware range, platform, success rate) and a right execution log that takes all remaining height.
 - Collapses on portrait or near-square viewports (max-width 768px in portrait, or aspect ratio ≤ 1.1) to one column with page scrolling; no horizontal scroll; no absolute stacking or overlaps.
 - PS4 WebKit compatibility: flexbox with `-webkit-` prefixes instead of CSS Grid/minmax, `vh` fallbacks before `dvh`/`clamp`, `-webkit-clip-path` on glitch slices, and a `layout()` function that sets exact frame dimensions (3:2) and ASCII logo size (65% of frame height) from `window.innerWidth/innerHeight` — no reliance on `aspect-ratio`, `container-type`, or `cqh`.
