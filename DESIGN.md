@@ -21,9 +21,9 @@ Sustained in: header status, left info rail with aligned key/value rows, and the
 No neon, no purple/blue glow, no competing UI accent.
 
 ## 3. Typography
-- Mono: `ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace` — one family for headings, labels, values, and log; all numbers monospace.
+- Bundled `"WobkotMono"` via `@font-face` using `fonts/LiberationMono-Regular.ttf` and `fonts/LiberationMono-Bold.ttf` (SIL OFL 1.1, `fonts/OFL.txt`), with `ui-monospace, "Liberation Mono", Menlo, Consolas, monospace` fallback. TTF only — PS4 WebKit does not support WOFF2. Both font files are listed in `wobkot.cache` so the console renders the exact same glyphs offline as the desktop preview.
 - Hierarchy by size, weight, and color rather than screaming display type: `1rem` brand with a `0.75rem` muted `by Tenzo77` credit, `clamp(1.1rem, 1.5vw, 1.5rem)` heading, `0.875rem` body, `0.8125rem` log.
-- Banned: Inter, generic webfont CDN, serif in a tool UI. No network font request — the page must work from the offline app cache on a PS4 browser.
+- Banned: Inter, generic webfont CDN, serif in a tool UI. No network font request — all font assets come from the offline app cache.
 
 ## 4. Components
 - **Rows, not cards:** host facts use a definition list with `border-top` hairlines; grouped labels, values, and units at reading size. No interactive controls.
@@ -32,10 +32,11 @@ No neon, no purple/blue glow, no competing UI accent.
 - **Error state:** `window.onerror` and `window.onunhandledrejection` write `[-]` lines into `#console`; the failure counter and success rate update through `wobkotExploitFail`.
 
 ## 5. Layout
-- Fixed `100dvh` viewport with `overflow: hidden` and a centered **3:2 (1.5:1)** frame bounded by one hairline, so wider screens gain side margins instead of stretching and the page never scrolls; only `#console` scrolls internally.
+- Fixed viewport with `overflow: hidden` and a centered **3:2 (1.5:1)** frame bounded by one hairline, so wider screens gain side margins instead of stretching and the page never scrolls; only `#console` scrolls internally.
 - Header holds `wobkot` + muted `by Tenzo77` on the left and the status line on the right.
-- Below it a two-zone grid: a `32%` left info rail (heading with firmware range, platform, success rate) and a right execution log that takes all remaining height.
+- Below it a two-zone flex row: a `32%` left info rail (heading with firmware range, platform, success rate) and a right execution log that takes all remaining height.
 - Collapses on portrait or near-square viewports (max-width 768px in portrait, or aspect ratio ≤ 1.1) to one column with page scrolling; no horizontal scroll; no absolute stacking or overlaps.
+- PS4 WebKit compatibility: flexbox with `-webkit-` prefixes instead of CSS Grid/minmax, `vh` fallbacks before `dvh`/`clamp`, `-webkit-clip-path` on glitch slices, and a `layout()` function that sets exact frame dimensions (3:2) and ASCII logo size (65% of frame height) from `window.innerWidth/innerHeight` — no reliance on `aspect-ratio`, `container-type`, or `cqh`.
 
 ## 6. Motion
 - MOTION 1: no perpetual UI animation, no scroll choreography, no loading spinner. Only two clipped ASCII glitch slices that offset briefly every 7s under `prefers-reduced-motion: no-preference` (transform/opacity only).

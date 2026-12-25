@@ -1,9 +1,11 @@
 CACHE MANIFEST
-# v4
-# Generated on 2026-12-25 12:24:07.225750
+# v5
+# Generated on 2026-12-26 03:43:12.554000
 
 CACHE:
 cache.html
+fonts/LiberationMono-Bold.ttf
+fonts/LiberationMono-Regular.ttf
 index.html
 src/kernel.js
 src/main.js
