@@ -15,8 +15,7 @@ Sustained in: header status, left info rail with aligned key/value rows, and the
 - **Hairline** (`#2a332d`) — functional row dividers and the rail boundary
 - **Chalk** (`#e3e9e4`) — primary text
 - **Ash** (`#8d9a90`) — labels and metadata
-- **Terminal green** (`#7cc99c`, saturation ~38%) — the single UI accent: status dot, success rate, pass bar, focus ring
-- **Muted rose** (`#d98a8a`) — fail bar only
+- **Terminal green** (`#7cc99c`, saturation ~38%) — the single UI accent: status dot, success rate, success bar
 - **PS4 blue** (`#0070D1` with `#2b9cff` glitch split, ~26% opacity) — background atmosphere only: user-supplied ASCII PlayStation emblem, 65% of frame height, `pointer-events: none`, never a UI control color
 
 No neon, no purple/blue glow, no competing UI accent.
@@ -27,20 +26,19 @@ No neon, no purple/blue glow, no competing UI accent.
 - Banned: Inter, generic webfont CDN, serif in a tool UI. No network font request — the page must work from the offline app cache on a PS4 browser.
 
 ## 4. Components
-- **Buttons:** Reset stats is a plain bordered control with `:active { transform: scale(.98) }`, focus ring in terminal green, min 44px tap target, no outer glow or custom cursor.
-- **Rows, not cards:** host facts use a definition list with `border-top` hairlines; grouped labels, values, and units at reading size.
+- **Rows, not cards:** host facts use a definition list with `border-top` hairlines; grouped labels, values, and units at reading size. No interactive controls.
 - **Loading state:** the deferred `src/main.js` startup leaves the log pane in its empty state until output arrives.
 - **Empty state:** `#console:empty::before` prints a short placeholder that disappears on the first `logger.append`, so the log text stays clean.
-- **Error state:** `window.onerror` and `window.onunhandledrejection` write `[-]` lines into `#console`; failure counters and the fail bar update through `wobkotExploitFail`.
+- **Error state:** `window.onerror` and `window.onunhandledrejection` write `[-]` lines into `#console`; the failure counter and success rate update through `wobkotExploitFail`.
 
 ## 5. Layout
 - Fixed `100dvh` viewport with `overflow: hidden` and a centered **3:2 (1.5:1)** frame bounded by one hairline, so wider screens gain side margins instead of stretching and the page never scrolls; only `#console` scrolls internally.
 - Header holds `wobkot` + muted `by Tenzo77` on the left and the status line on the right.
-- Below it a two-zone grid: a `32%` left info rail (heading with firmware range, platform, success rate + reset) and a right execution log that takes all remaining height.
+- Below it a two-zone grid: a `32%` left info rail (heading with firmware range, platform, success rate) and a right execution log that takes all remaining height.
 - Collapses on portrait or near-square viewports (max-width 768px in portrait, or aspect ratio ≤ 1.1) to one column with page scrolling; no horizontal scroll; no absolute stacking or overlaps.
 
 ## 6. Motion
-- MOTION 1: no perpetual UI animation, no scroll choreography, no loading spinner. Only `:active` press feedback and a focus ring, plus two clipped ASCII glitch slices that offset briefly every 7s under `prefers-reduced-motion: no-preference` (transform/opacity only).
+- MOTION 1: no perpetual UI animation, no scroll choreography, no loading spinner. Only two clipped ASCII glitch slices that offset briefly every 7s under `prefers-reduced-motion: no-preference` (transform/opacity only).
 
 ## 7. Anti-patterns (BANNED)
 Inter, pure black, neon gradients, glows, purple/blue presets, three identical cards, pill badges, decorative SVG icons, traffic-light dots, uppercase mono eyebrows, repeated giant names, 01/02 numbering, fake copy cliches ("Elevate", "Seamless"), invented claims or commands, emoji, custom cursors.

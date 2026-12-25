@@ -19,7 +19,6 @@
       --text: #e3e9e4;
       --muted: #8d9a90;
       --accent: #7cc99c;
-      --fail: #d98a8a;
       --pad-y: clamp(12px, 2vh, 22px);
       --pad-x: clamp(16px, 2vw, 28px);
       --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -128,23 +127,12 @@
     .rate-value { color: var(--accent); font-weight: 600; font-size: 1rem; }
     .counts { grid-column: 1 / -1; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
     .counts b { color: var(--text); font-weight: 400; }
-    .reset-btn {
-      grid-column: 1 / -1; justify-self: start;
-      min-height: 44px; padding: 0 12px;
-      border: 1px solid var(--line); border-radius: 4px;
-      background: transparent; color: var(--muted);
-      font: inherit; font-size: .75rem; cursor: pointer;
-    }
-    .reset-btn:hover { color: var(--text); border-color: var(--muted); }
-    .reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .reset-btn:active { transform: scale(.98); }
     .rate-track {
       grid-column: 1 / -1;
-      display: flex; height: 2px; gap: 2px; margin-top: 4px;
+      height: 2px; margin-top: 4px;
       background: var(--line);
     }
     .rate-fill-pass { height: 100%; width: 0; background: var(--accent); }
-    .rate-fill-fail { height: 100%; width: 0; background: var(--fail); }
 
     .terminal {
       display: flex; flex-direction: column; min-height: 0;
@@ -174,9 +162,6 @@
       .workspace { grid-template-columns: 1fr; }
       .overview { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
       #console { min-height: 180px; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .reset-btn { transition: color .15s ease, border-color .15s ease, transform .1s ease; }
     }
   </style>
   <script>
@@ -271,17 +256,8 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
             <dt data-i18n="metaRate">Success rate</dt>
             <dd class="rate-value" id="rate-pct">0.0%</dd>
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
-            <button
-              type="button"
-              id="reset-stats-btn"
-              class="reset-btn"
-              data-i18n="resetBtn"
-              title="Reset success rate, success, and fail counters"
-              aria-label="Reset success rate, success, and fail counters"
-            >Reset</button>
             <div class="rate-track" aria-hidden="true">
               <div class="rate-fill-pass" id="rate-bar-fill"></div>
-              <div class="rate-fill-fail" id="rate-fail-fill"></div>
             </div>
           </div>
         </dl>
@@ -310,12 +286,10 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
         heroTitle: "PS4 exploit host <span>9.00–14.02</span>",
         metaPlatform: "Platform",
         metaRate: "Success rate",
-        resetBtn: "Reset",
         shortPass: "pass",
         shortFail: "fail",
         defaultSuccessMsg: "Exploit succeeded",
         defaultFailMsg: "Exploit failed",
-        resetStatsMsg: "Success rate, success, and fail counters reset",
         termTitle: "execution log",
         termTag: "wobkot / system",
         emptyLog: "Waiting for output."
@@ -326,12 +300,10 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
         heroTitle: "Host exploit PS4 <span>9.00–14.02</span>",
         metaPlatform: "Platform",
         metaRate: "Tingkat sukses",
-        resetBtn: "Atur ulang",
         shortPass: "sukses",
         shortFail: "gagal",
         defaultSuccessMsg: "Exploit berhasil",
         defaultFailMsg: "Exploit gagal",
-        resetStatsMsg: "Tingkat sukses, sukses, dan gagal direset",
         termTitle: "log eksekusi",
         termTag: "wobkot / sistem",
         emptyLog: "Menunggu keluaran."
@@ -379,8 +351,6 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
     var passCountNode = document.getElementById("pass-count");
     var failCountNode = document.getElementById("fail-count");
     var rateBarFillNode = document.getElementById("rate-bar-fill");
-    var rateFailFillNode = document.getElementById("rate-fail-fill");
-    var resetStatsBtn = document.getElementById("reset-stats-btn");
     var consoleNode = document.getElementById("console");
 
     var STATS_KEY = "wobkot_stats";
@@ -406,15 +376,12 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
     }
 
     function renderStats() {
-      var total = stats.success + stats.fail;
       var r = ratePct();
-      var failPct = total ? Number(((stats.fail / total) * 100).toFixed(1)) : 0;
 
       passCountNode.textContent = String(stats.success);
       failCountNode.textContent = String(stats.fail);
       ratePctNode.textContent = r.toFixed(1) + "%";
       rateBarFillNode.style.width = r + "%";
-      rateFailFillNode.style.width = failPct + "%";
     }
 
     function logLine(tag, text) {
@@ -430,16 +397,12 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
     function record(type, msg) {
       var d = langApi.getDict();
       if (type === "pass") { stats.success += 1; saveStats(); renderStats(); logLine("[SUCCESS]", msg || d.defaultSuccessMsg); }
-      else if (type === "fail") { stats.fail += 1; saveStats(); renderStats(); logLine("[FAILED]", msg || d.defaultFailMsg); }
-      else { stats.success = 0; stats.fail = 0; saveStats(); renderStats(); logLine("[RESET]", msg || d.resetStatsMsg); }
+      else { stats.fail += 1; saveStats(); renderStats(); logLine("[FAILED]", msg || d.defaultFailMsg); }
       return { success: stats.success, fail: stats.fail, rate: ratePct() };
     }
 
     window.wobkotExploitSuccess = function (m) { return record("pass", m); };
     window.wobkotExploitFail = function (m) { return record("fail", m); };
-    window.wobkotResetStats = function (m) { return record("reset", m); };
-
-    resetStatsBtn.addEventListener("click", function () { window.wobkotResetStats(); });
 
     function applyLang(lang) {
       var activeLang = langApi.setLang(lang);
