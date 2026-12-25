@@ -134,7 +134,10 @@
     .brand-by { margin-left: 8px; color: var(--muted); font-size: .75rem; font-weight: 400; }
     .top-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .8125rem; }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    .cache-ver { font-size: .75rem; font-variant-numeric: tabular-nums; }
+    .cache-ver {
+      margin-top: auto; padding-top: 12px;
+      color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums;
+    }
 
     .workspace {
       position: relative; z-index: 1;
@@ -203,6 +206,7 @@
       .bg-logo { font-size: 4px; }
       .workspace { -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
       .overview { -webkit-flex: none; flex: none; min-width: 0; margin-right: 0; border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+      .cache-ver { margin-top: 0; padding-top: 8px; }
       .terminal { -webkit-flex: none; flex: none; }
       #console { min-height: 180px; }
     }
@@ -306,7 +310,6 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
       <div class="top-status">
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="hostStatus">host ready</span>
-        <span class="cache-ver" id="cache-ver">cache v7</span>
       </div>
     </header>
 
@@ -324,6 +327,7 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
           </div>
         </dl>
+        <span class="cache-ver" id="cache-ver">cache v8</span>
       </section>
 
       <section class="terminal" aria-label="Execution log">
