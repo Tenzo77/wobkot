@@ -15,7 +15,7 @@ Sustained in: header status, left info rail with aligned key/value rows, and the
 - **Hairline** (`#2a332d`) — functional row dividers and the rail boundary
 - **Chalk** (`#e3e9e4`) — primary text
 - **Ash** (`#8d9a90`) — labels and metadata
-- **Terminal green** (`#7cc99c`, saturation ~38%) — the single UI accent: status dot, success rate, success bar
+- **Terminal green** (`#7cc99c`, saturation ~38%) — the single UI accent: status dot, success rate
 - **PS4 blue** (`#0070D1` with `#2b9cff` glitch split, ~26% opacity) — background atmosphere only: user-supplied ASCII PlayStation emblem, 65% of frame height, `pointer-events: none`, never a UI control color
 
 No neon, no purple/blue glow, no competing UI accent.

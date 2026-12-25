@@ -127,12 +127,6 @@
     .rate-value { color: var(--accent); font-weight: 600; font-size: 1rem; }
     .counts { grid-column: 1 / -1; color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
     .counts b { color: var(--text); font-weight: 400; }
-    .rate-track {
-      grid-column: 1 / -1;
-      height: 2px; margin-top: 4px;
-      background: var(--line);
-    }
-    .rate-fill-pass { height: 100%; width: 0; background: var(--accent); }
 
     .terminal {
       display: flex; flex-direction: column; min-height: 0;
@@ -256,9 +250,6 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
             <dt data-i18n="metaRate">Success rate</dt>
             <dd class="rate-value" id="rate-pct">0.0%</dd>
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
-            <div class="rate-track" aria-hidden="true">
-              <div class="rate-fill-pass" id="rate-bar-fill"></div>
-            </div>
           </div>
         </dl>
       </section>
@@ -350,7 +341,6 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
     var ratePctNode = document.getElementById("rate-pct");
     var passCountNode = document.getElementById("pass-count");
     var failCountNode = document.getElementById("fail-count");
-    var rateBarFillNode = document.getElementById("rate-bar-fill");
     var consoleNode = document.getElementById("console");
 
     var STATS_KEY = "wobkot_stats";
@@ -381,7 +371,6 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
       passCountNode.textContent = String(stats.success);
       failCountNode.textContent = String(stats.fail);
       ratePctNode.textContent = r.toFixed(1) + "%";
-      rateBarFillNode.style.width = r + "%";
     }
 
     function logLine(tag, text) {
