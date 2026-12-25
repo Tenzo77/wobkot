@@ -155,29 +155,8 @@ async function post_jailbreak() {
   await load_bin();
 }
 
-function resolvePayloadPath() {
-  let selected = 'goldhen';
-
-  if (typeof window !== 'undefined' && window.wobkotPayload) {
-    selected = String(window.wobkotPayload).toLowerCase();
-  } else {
-    try {
-      const saved = localStorage.getItem('wobkot_payload');
-      if (saved) selected = String(saved).toLowerCase();
-    } catch (e) {}
-  }
-
-  switch (selected) {
-    case 'nexhen':
-      return 'src/payload/nexhen.bin';
-    case 'goldhen':
-    default:
-      return 'src/payload/goldhen.bin';
-  }
-}
-
 async function load_bin() {
-  const payloadPath = resolvePayloadPath();
+  const payloadPath = 'src/payload/goldhen.bin';
   logger.info(`Loading payload: ${payloadPath}`);
   const bin_u8 = await load_file(payloadPath);
 

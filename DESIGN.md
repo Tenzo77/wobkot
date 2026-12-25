@@ -1,0 +1,49 @@
+# Design System: wobkot — PS4 Exploit Host
+
+## 0. Dials
+VARIANCE: 4 | MOTION: 1 | DENSITY: 8
+
+## 1. Atmosphere
+A flat charcoal terminal readout. Restrained, low-saturation, no gradients, no glow, no floating cards. Every element earns its place: what console is connected, which firmware it accepts, how often the exploit succeeded, and what the runtime printed.
+
+## 1b. Signature element (mandatory, exactly one)
+**One continuous session readout** — the status line, host facts, success rate, and execution log share a single left-aligned monospace surface divided only by functional hairlines, so the page reads like one live `wobkot` session rather than a dashboard of cards. It lives in layout and materiality, and it belongs to this product: an exploit host whose real content is its own runtime output.
+Sustained in: header status, left info rail with aligned key/value rows, and the execution log beside it under one hairline grid.
+
+## 2. Palette and roles
+- **Charcoal** (`#101311`) — canvas, off-black, never `#000000`
+- **Hairline** (`#2a332d`) — functional row dividers and the rail boundary
+- **Chalk** (`#e3e9e4`) — primary text
+- **Ash** (`#8d9a90`) — labels and metadata
+- **Terminal green** (`#7cc99c`, saturation ~38%) — the single UI accent: status dot, success rate, pass bar, focus ring
+- **Muted rose** (`#d98a8a`) — fail bar only
+- **PS4 blue** (`#0070D1` with `#2b9cff` glitch split, ~26% opacity) — background atmosphere only: user-supplied ASCII PlayStation emblem, 65% of frame height, `pointer-events: none`, never a UI control color
+
+No neon, no purple/blue glow, no competing UI accent.
+
+## 3. Typography
+- Mono: `ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace` — one family for headings, labels, values, and log; all numbers monospace.
+- Hierarchy by size, weight, and color rather than screaming display type: `1rem` brand with a `0.75rem` muted `by Tenzo77` credit, `clamp(1.1rem, 1.5vw, 1.5rem)` heading, `0.875rem` body, `0.8125rem` log.
+- Banned: Inter, generic webfont CDN, serif in a tool UI. No network font request — the page must work from the offline app cache on a PS4 browser.
+
+## 4. Components
+- **Buttons:** Reset stats is a plain bordered control with `:active { transform: scale(.98) }`, focus ring in terminal green, min 44px tap target, no outer glow or custom cursor.
+- **Rows, not cards:** host facts use a definition list with `border-top` hairlines; grouped labels, values, and units at reading size.
+- **Loading state:** the deferred `src/main.js` startup leaves the log pane in its empty state until output arrives.
+- **Empty state:** `#console:empty::before` prints a short placeholder that disappears on the first `logger.append`, so the log text stays clean.
+- **Error state:** `window.onerror` and `window.onunhandledrejection` write `[-]` lines into `#console`; failure counters and the fail bar update through `wobkotExploitFail`.
+
+## 5. Layout
+- Fixed `100dvh` viewport with `overflow: hidden` and a centered **3:2 (1.5:1)** frame bounded by one hairline, so wider screens gain side margins instead of stretching and the page never scrolls; only `#console` scrolls internally.
+- Header holds `wobkot` + muted `by Tenzo77` on the left and the status line on the right.
+- Below it a two-zone grid: a `32%` left info rail (heading with firmware range, platform, success rate + reset) and a right execution log that takes all remaining height.
+- Collapses on portrait or near-square viewports (max-width 768px in portrait, or aspect ratio ≤ 1.1) to one column with page scrolling; no horizontal scroll; no absolute stacking or overlaps.
+
+## 6. Motion
+- MOTION 1: no perpetual UI animation, no scroll choreography, no loading spinner. Only `:active` press feedback and a focus ring, plus two clipped ASCII glitch slices that offset briefly every 7s under `prefers-reduced-motion: no-preference` (transform/opacity only).
+
+## 7. Anti-patterns (BANNED)
+Inter, pure black, neon gradients, glows, purple/blue presets, three identical cards, pill badges, decorative SVG icons, traffic-light dots, uppercase mono eyebrows, repeated giant names, 01/02 numbering, fake copy cliches ("Elevate", "Seamless"), invented claims or commands, emoji, custom cursors.
+
+## 8. Source and license
+Art direction follows Taste Skill 2.6 (`https://github.com/Leonxlnx/taste-skill`, MIT, Leonxlnx) — dashboard "inline"/workspace discipline — combined with antislop-web bias correction. No third-party assets, fonts, or components were copied.
