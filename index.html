@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="wobkot.cache">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,19 +7,33 @@
   <meta name="description" content="Wobkot PS4 exploit host">
   <title>Wobkot | PS4 Exploit Host</title>
   <script>
-  if (window.applicationCache && window.applicationCache.status == '0') {
-    window.location.replace("cache.html");
-  }
+  (function () {
+    var ac = window.applicationCache;
+    if (!ac) return;
+    function update() {
+      ac.swapCache();
+      window.location.reload();
+    }
+    if (ac.status == ac.UNCACHED) {
+      window.location.replace("cache.html");
+    } else if (ac.status == ac.UPDATEREADY) {
+      update();
+    } else {
+      ac.addEventListener("updateready", update, false);
+    }
+  })();
   </script>
   <style>
     @font-face {
       font-family: "WobkotMono";
-      src: url("fonts/LiberationMono-Regular.ttf") format("truetype");
+      src: url("fonts/LiberationMono-Regular.woff") format("woff"),
+           url("fonts/LiberationMono-Regular.ttf") format("truetype");
       font-weight: 400;
     }
     @font-face {
       font-family: "WobkotMono";
-      src: url("fonts/LiberationMono-Bold.ttf") format("truetype");
+      src: url("fonts/LiberationMono-Bold.woff") format("woff"),
+           url("fonts/LiberationMono-Bold.ttf") format("truetype");
       font-weight: 700;
     }
     :root {

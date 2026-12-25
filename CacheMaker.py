@@ -44,7 +44,7 @@ def create_manifest():
     with open(manifest_path, 'w', encoding='utf-8') as f:
         # Write header
         f.write("CACHE MANIFEST\n")
-        f.write("# v5\n")
+        f.write("# v6\n")
         f.write(f"# Generated on {datetime.now()}\n\n")
         f.write("CACHE:\n")
         for entry in cached_entries:
