@@ -1,9 +1,38 @@
 <html manifest="wobkot.cache">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wobkot Offline Cache</title>
 <style>
-body{background: linear-gradient(to bottom right, #011A27, #0B2430);color:white;font-size:28px;text-align:center;margin:0;overflow:hidden;}
-.info{position:relative;top:39%;}
+  @font-face {
+    font-family: "WobkotMono";
+    src: url("fonts/LiberationMono-Regular.woff") format("woff"),
+         url("fonts/LiberationMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "WobkotMono";
+    src: url("fonts/LiberationMono-Bold.woff") format("woff"),
+         url("fonts/LiberationMono-Bold.ttf") format("truetype");
+    font-weight: 700;
+  }
+  :root {
+    color-scheme: dark;
+    --bg: #101311;
+    --text: #e3e9e4;
+    --muted: #8c9690;
+    --accent: #7cc99c;
+    --mono: "WobkotMono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 400 13px/1.45 var(--mono);
+    text-align: center;
+    overflow: hidden;
+  }
+  .info { position: relative; top: 39%; }
 </style>
 <script>
 history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);

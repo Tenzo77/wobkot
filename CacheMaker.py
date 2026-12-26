@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 
 # Configuration
-CACHE_VERSION = "v12"
+CACHE_VERSION = "v13"
 EXCLUDED_DIRS = {'.venv', '.git', 'noneed'}
 EXCLUDED_EXTENSIONS = {
     '.bat', '.txt', '.exe', '.mp4', '.py', '.bak', '.zip',
