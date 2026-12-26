@@ -85,40 +85,48 @@
       overflow: hidden; pointer-events: none;
     }
     .bg-logo {
+      position: relative;
       margin: 0;
       color: rgba(0, 112, 209, .26);
       font: 400 11px/.88 var(--mono);
       font-size: calc(1.48vh - .65px);
       white-space: pre; text-align: left;
-      text-shadow: .12em 0 rgba(43, 156, 255, .16), -.08em 0 rgba(0, 74, 160, .22);
+      text-shadow: 0 0 12px rgba(0, 112, 209, .12);
     }
-    .bg-logo-ghost {
+    .bg-logo::before,
+    .bg-logo::after {
+      content: attr(data-ascii);
       position: absolute;
-      color: rgba(43, 156, 255, .24);
-      text-shadow: none;
+      inset: 0;
+      pointer-events: none;
+      opacity: .75;
     }
-    .bg-logo-ghost.ghost-a {
-      -webkit-clip-path: inset(34% 0 50% 0); clip-path: inset(34% 0 50% 0);
-      transform: translateX(.5%);
+    .bg-logo::before {
+      color: rgba(87, 199, 255, .45);
+      animation: slice-a 1.8s infinite steps(1);
     }
-    .bg-logo-ghost.ghost-b {
-      -webkit-clip-path: inset(58% 0 26% 0); clip-path: inset(58% 0 26% 0);
-      transform: translateX(-.4%);
+    .bg-logo::after {
+      color: rgba(0, 80, 180, .55);
+      animation: slice-b 2.3s infinite steps(1);
     }
-    @media (prefers-reduced-motion: no-preference) {
-      .bg-logo-ghost.ghost-a { animation: glitch-a 7s steps(1, end) infinite; }
-      .bg-logo-ghost.ghost-b { animation: glitch-b 7s steps(1, end) infinite; }
-      @keyframes glitch-a {
-        0%, 90%, 100% { transform: translateX(.5%); opacity: .8; }
-        91% { transform: translateX(1.4%); opacity: 1; }
-        93% { transform: translateX(-.6%); opacity: .5; }
-        95% { transform: translateX(.5%); opacity: .8; }
-      }
-      @keyframes glitch-b {
-        0%, 90%, 100% { transform: translateX(-.4%); opacity: .7; }
-        92% { transform: translateX(-1.3%); opacity: 1; }
-        94% { transform: translateX(.7%); opacity: .45; }
-        96% { transform: translateX(-.4%); opacity: .7; }
+    @keyframes slice-a {
+      0%, 88%, 100% { clip-path: inset(0 0 100% 0); -webkit-clip-path: inset(0 0 100% 0); transform: none; }
+      90% { clip-path: inset(18% 0 62% 0); -webkit-clip-path: inset(18% 0 62% 0); transform: translateX(-.6%); }
+      93% { clip-path: inset(52% 0 28% 0); -webkit-clip-path: inset(52% 0 28% 0); transform: translateX(.5%); }
+      96% { clip-path: inset(76% 0 8% 0); -webkit-clip-path: inset(76% 0 8% 0); transform: translateX(-.4%); }
+    }
+    @keyframes slice-b {
+      0%, 85%, 100% { clip-path: inset(0 0 100% 0); -webkit-clip-path: inset(0 0 100% 0); transform: none; }
+      87% { clip-path: inset(32% 0 46% 0); -webkit-clip-path: inset(32% 0 46% 0); transform: translateX(.7%); }
+      91% { clip-path: inset(64% 0 16% 0); -webkit-clip-path: inset(64% 0 16% 0); transform: translateX(-.6%); }
+      95% { clip-path: inset(8% 0 78% 0); -webkit-clip-path: inset(8% 0 78% 0); transform: translateX(.4%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-logo::before,
+      .bg-logo::after {
+        animation: none;
+        clip-path: inset(0 0 100% 0);
+        -webkit-clip-path: inset(0 0 100% 0);
       }
     }
 
@@ -215,12 +223,40 @@
     window.addEventListener("DOMContentLoaded", function () {
       var logo = document.getElementById("bg-logo");
       var shell = document.querySelector(".shell");
-      ["ghost-a", "ghost-b"].forEach(function (cls) {
-        var ghost = logo.cloneNode(true);
-        ghost.removeAttribute("id");
-        ghost.classList.add("bg-logo-ghost", cls);
-        logo.parentNode.appendChild(ghost);
-      });
+      var baseLines = logo.textContent.split("\n");
+      var glyphs = " .:-=+*#%@/?![]<>01$ÜÚðøéëâ¶ŠŽÄÔÙÑ";
+
+      function renderGlitchFrame() {
+        var lines = baseLines.map(function (line) { return line.split(""); });
+
+        if (Math.random() < 0.35) {
+          var row = Math.floor(Math.random() * lines.length);
+          var shift = Math.floor((Math.random() - 0.5) * 6);
+          var arr = lines[row];
+          var pad = [];
+          if (shift > 0) {
+            for (var p = 0; p < shift; p++) pad.push(" ");
+            lines[row] = pad.concat(arr.slice(0, arr.length - shift));
+          } else if (shift < 0) {
+            for (var p = 0; p < -shift; p++) pad.push(" ");
+            lines[row] = arr.slice(-shift).concat(pad);
+          }
+        }
+
+        var burst = Math.random() < 0.2 ? 0.14 : 0.025;
+        for (var r = 0; r < lines.length; r++) {
+          for (var c = 0; c < lines[r].length; c++) {
+            if (lines[r][c] !== " " && Math.random() < burst) {
+              lines[r][c] = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+            }
+          }
+        }
+
+        var frame = lines.map(function (l) { return l.join(""); }).join("\n");
+        logo.textContent = frame;
+        logo.setAttribute("data-ascii", frame);
+      }
+
       function layout() {
         var w = window.innerWidth, h = window.innerHeight;
         var narrow = (w <= 768 && h > w) || (w / h <= 1.1);
@@ -240,8 +276,13 @@
           logo.style.fontSize = frameH * .65 / 44 + "px";
         }
       }
+
       window.addEventListener("resize", layout);
       layout();
+      renderGlitchFrame();
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion) setInterval(renderGlitchFrame, 85);
+
       setTimeout(function () {
         var s = document.createElement("script");
         s.src = "src/main.js";
@@ -327,7 +368,7 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
           </div>
         </dl>
-        <span class="cache-ver" id="cache-ver">cache v8</span>
+        <span class="cache-ver" id="cache-ver">cache v9</span>
       </section>
 
       <section class="terminal" aria-label="Execution log">

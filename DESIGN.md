@@ -40,7 +40,7 @@ No neon, no purple/blue glow, no competing UI accent.
 - Offline cache updates: `index.html` declares `manifest="wobkot.cache"` and handles `updateready` with `swapCache()` + reload, so a manifest version bump refreshes the console without relying on `cache.html`.
 
 ## 6. Motion
-- MOTION 1: no perpetual UI animation, no scroll choreography, no loading spinner. Only two clipped ASCII glitch slices that offset briefly every 7s under `prefers-reduced-motion: no-preference` (transform/opacity only).
+- MOTION 1 (as requested): ASCII background uses the referenced glitch style — `::before`/`::after` pseudo-element color slices driven by `attr(data-ascii)` plus a small JS scramble/tear frame every 85ms, both disabled under `prefers-reduced-motion: reduce`. No UI animation, no scroll choreography, no loading spinner.
 
 ## 7. Anti-patterns (BANNED)
 Inter, pure black, neon gradients, glows, purple/blue presets, three identical cards, pill badges, decorative SVG icons, traffic-light dots, uppercase mono eyebrows, repeated giant names, 01/02 numbering, fake copy cliches ("Elevate", "Seamless"), invented claims or commands, emoji, custom cursors.
