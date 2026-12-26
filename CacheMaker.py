@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 
 # Configuration
-CACHE_VERSION = "v11"
+CACHE_VERSION = "v12"
 EXCLUDED_DIRS = {'.venv', '.git', 'noneed'}
 EXCLUDED_EXTENSIONS = {
     '.bat', '.txt', '.exe', '.mp4', '.py', '.bak', '.zip',
@@ -51,7 +51,7 @@ def create_manifest():
     with open(index_path, 'r', encoding='utf-8') as f:
         html = f.read()
     updated = re.sub(
-        r'(<span class="cache-ver" id="cache-ver">cache )v\d+(</span>)',
+        r'(<span class="cache-ver"[^>]*>cache )v\d+(</span>)',
         lambda m: m.group(1) + CACHE_VERSION + m.group(2),
         html,
     )

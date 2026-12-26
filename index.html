@@ -64,7 +64,7 @@
       font: 400 .875rem/1.6 var(--mono);
     }
     .shell {
-      position: relative; container-type: size;
+      position: relative;
       display: -webkit-box; -webkit-box-orient: vertical;
       display: -webkit-flex; -webkit-flex-direction: column;
       display: flex; flex-direction: column;
@@ -210,8 +210,7 @@
 
     @media (max-width: 768px) and (orientation: portrait), (max-aspect-ratio: 11/10) {
       body { height: auto; min-height: 100%; overflow: auto; display: block; }
-      .shell { width: 100%; height: auto; max-height: none; container-type: normal; }
-      .bg-logo { font-size: 4px; }
+      .shell { width: 100%; height: auto; max-height: none; }
       .workspace { -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column; }
       .overview { -webkit-flex: none; flex: none; min-width: 0; margin-right: 0; border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
       .cache-ver { margin-top: 0; padding-top: 8px; }
@@ -361,7 +360,7 @@
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
           </div>
         </dl>
-        <span class="cache-ver" id="cache-ver">cache v11</span>
+        <span class="cache-ver">cache v12</span>
       </section>
 
       <section class="terminal" aria-label="Execution log">
@@ -497,11 +496,10 @@
       var d = langApi.getDict();
       if (type === "pass") { stats.success += 1; saveStats(); renderStats(); logLine("[SUCCESS]", msg || d.defaultSuccessMsg); }
       else { stats.fail += 1; saveStats(); renderStats(); logLine("[FAILED]", msg || d.defaultFailMsg); }
-      return { success: stats.success, fail: stats.fail, rate: ratePct() };
     }
 
-    window.wobkotExploitSuccess = function (m) { return record("pass", m); };
-    window.wobkotExploitFail = function (m) { return record("fail", m); };
+    window.wobkotExploitSuccess = function (m) { record("pass", m); };
+    window.wobkotExploitFail = function (m) { record("fail", m); };
 
     function applyLang(lang) {
       var activeLang = langApi.setLang(lang);
