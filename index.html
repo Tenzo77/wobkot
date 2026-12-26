@@ -224,7 +224,7 @@
       var logo = document.getElementById("bg-logo");
       var shell = document.querySelector(".shell");
       var baseLines = logo.textContent.split("\n");
-      var glyphs = " .:-=+*#%@/?![]<>01$ÜÚðøéëâ¶ŠŽÄÔÙÑ";
+      var glyphs = " .:-=+*#%@/?![]<>01B8aCM*";
 
       function renderGlitchFrame() {
         var lines = baseLines.map(function (line) { return line.split(""); });
@@ -267,13 +267,19 @@
           shell.style.width = "100%";
           shell.style.height = "auto";
           shell.style.maxHeight = "none";
-          logo.style.fontSize = Math.min(6, Math.max(3, (w - padX * 2 - 32) / 80)) + "px";
+          logo.style.fontSize = Math.min(6, Math.max(3, (w - padX * 2 - 32) / 110)) + "px";
         } else {
           var frameH = Math.min(h - padY * 2, (w - padX * 2) / 1.5);
-          shell.style.width = frameH * 1.5 + "px";
+          var frameW = frameH * 1.5;
+          var lineH = 0.88;
+          var byH = frameH * .65 / (baseLines.length * lineH);
+          var maxCols = 0;
+          for (var i = 0; i < baseLines.length; i++) if (baseLines[i].length > maxCols) maxCols = baseLines[i].length;
+          var byW = (frameW - 56) / (maxCols * 0.6);
+          shell.style.width = frameW + "px";
           shell.style.height = frameH + "px";
           shell.style.maxHeight = "100%";
-          logo.style.fontSize = frameH * .65 / 44 + "px";
+          logo.style.fontSize = Math.max(4, Math.min(byH, byW)) + "px";
         }
       }
 
@@ -294,56 +300,49 @@
 <body>
   <main class="shell">
     <div class="bg-layer" aria-hidden="true">
-      <pre class="bg-logo" id="bg-logo">                                             $$ÚðÜðK                                                                    
-                                             dddddd$d$ÜðøÚG                                                             
-                                             dddddddddddddd$$$Üø8                                                       
-                                             dddddddddddddddddddddd$é8                                                  
-                                             dddddddddddddddddddddddd$$$ÚéA                                             
-                                             dddddddddddddddddddddddddddddd$$Úð8                                        
-                                             ddddddddddddddddddddddddddddddddddd$ë8                                     
-                                             ddddddddddddddddddddddddddddddddddddddë8Š                                  
-                                             dddddddddddddddddddd$d$Ü$$ddddddddddddddd$p                                
-                                             dddddddddddddddddddÜ     ¶$ddddddddddddddddé                               
-                                             dddddddddddddddddddÙ      $ddddddddddddddddd$                              
-                                             dddddddddddddddddddÙ       dddddddddddddddddd$                             
-                                             dddddddddddddddddddÙ       dddddddddddddddddddÜ                            
-                                             dddddddddddddddddddÙ       ddddddddddddddddddd$Ü                           
-                                             dddddddddddddddddddÙ       dddddddddddddddddddd$                           
-                                             dddddddddddddddddddÙ       dddddddddddddddddddddÔ                          
-                                             dddddddddddddddddddÙ       ddddddddddddddddddddd$                          
-                                             dddddddddddddddddddÙ       ddddddddddddddddddddd$                          
-                                             dddddddddddddddddddÙ       dddddddddddddddddddddÚ                          
-                                             dddddddddddddddddddÙ       dddddddddddddddddddddd                          
-                                             dddddddddddddddddddÙ       ddddddddddddddddddddd$                          
-                                             dddddddddddddddddddÙ       dddddddddddddddddddddé                         
-                                             dddddddddddddddddddÙ       dddddddddddddddddddd$ð                         
-                                             dddddddddddddddddddÙ       dddddddddddddddddddd$                           
-                                             dddddddddddddddddddÙ       ddddddddddddddddddd$ø                           
-                                             dddddddddddddddddddÙ       dddddddddddddddddddø                            
-                                             dddddddddddddddddddÙ       ddddddddddddddddd$ø                             
-                                             dddddddddddddddddddÙ       $dddddddddddddddÜK                              
-                                     ÔÚÜ$8   dddddddddddddddddddÙ        ÚÜëd$$$d$d$ddé                                 
-                                éÜ8d$ddddë   dddddddddddddddddddÙ                                                       
-                           é$Ú$ddddddddddë   dddddddddddddddddddÙ                   A¶ßéÚéÚéëm8p                        
-                       Ü$ddddddddddddddddë   dddddddddddddddddddÙ          Hâ8Ú$ddddddddddddddddddddd$$âK               
-                 Hdë$d$ddddddddddddddddddë   dddddddddddddddddddÙ    8$ddd$$dddddddddddddddddddddddddddd$$d$$8g         
-            ð$dd$$dddddddddddddddddddddddë   dddddddddddddddddddÙ   dddddddddddddddddddddddddddddddddddddddddd$$$dÜ     
-       ß$$d$ddddddddddddddddddddddddd$$ëd¶   dddddddddddddddddddÙ   dddddddddddddddddddddd$d$Ú$$$$$Úddddddddddddddd$dÜ  
-    ëd$$ddddddddddddddddddddddddd$dÜÚ        dddddddddddddddddddÙ   ddddddddddddddddd$$$ép           8dddddddddddddddd$ 
- ÜÜddddddddddddddddddddddd$$d8Úð             dddddddddddddddddddÙ   dddddddddd$$$8Ú¶               ÔÚddddddddddddddddddÚ
-H$ddddddddddddddddddd$$Ü8éŽ                  dddddddddddddddddddÙ   dddddd$$$øA               ÔðÚÜ$$dddddddddddddddddd$ð
-$ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m                 g$$dddddddddddddddddddddddd$ 
- $ddddddddddddddddÜ              $ë$$$$ddë   dddddddddddddddddddÙ                    88$$d$ddddddddddddddddddddddddÜ    
-  dddddddddddddddddd$8ÜÚéÚÜÚ$Ú$$$ddddddddë   dddddddddddddddddddÙ              ÄÜ$ddd$dddddddddddddddddddddddd$Úø$     
-    Ü$$ddddddddddddddddddddddddddddddddddë   dddddddddddddddddddÙ         $$d$$$dddddddddddddddddddddddd$$Üë$p        
-       AÜddë$ddddddddddddddddddddddddddddë   dddddddddddddddddddÙ   Gë$ë$ddddddddddddddddddddddddddd$$$88               
-              é8ÜÜ$d$$$dd$d$$$$$d$dd$dd$Üð   dddddddddddddddddddÙ   ddddddddddddddddddddddddd$$dÚ8Ù                     
-                           ŽøGø              dddddddddddddddddddÙ   dddddddddddddddddddd$dÜ$ÚŠ                          
-                                             dddddddddddddddddddÙ   dddddddddddddd$$d$ð8                                
-                                             8$dddddddddddddddddÙ   dddddddddddd$8ø                                     
-                                                Šâ8Ü$dddddddddddÙ   dddddd$ÜðÚÔ                                         
-                                                      ß¶ÚÜë$ddddÙ   $Üë8$Ô                                              
-                                                            é8$$$                                                        </pre>
+      <pre class="bg-logo" id="bg-logo">                                         BBa 
+                                         BBBBBBBBBB8 
+                                         BBBBBBBBBBBBBBBBBa 
+                                         BBBBBBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBBB    BBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB      BBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBC 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB       BBBBBBBBBBBBBBB 
+                                    BB   BBBBBBBBBBBBBBBBBB          BBBBBBBBBa 
+                               BBBBBBB   BBBBBBBBBBBBBBBBBB  
+                         BBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB                    a8BBB8 
+                   *BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB        BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+              BBBBBBBBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBM 
+         BBBBBBBBBBBBBBBBBBBBBBBBBBBB    BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+     BBBBBBBBBBBBBBBBBBBBBBBBBBB         BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB              BBBBBBBBBBBBBBB 
+  BBBBBBBBBBBBBBBBBBBBBBBB               BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBB                  BBBBBBBBBBBBBBBBB 
+ BBBBBBBBBBBBBBBBBBBB                    BBBBBBBBBBBBBBBBBB   BBBBBBB                  BBBBBBBBBBBBBBBBBBBBBB 
+ BBBBBBBBBBBBBBBB                8BBBB   BBBBBBBBBBBBBBBBBB   B                  8BBBBBBBBBBBBBBBBBBBBBBBBB 
+  BBBBBBBBBBBBBBBB          BBBBBBBBBB   BBBBBBBBBBBBBBBBBB                 BBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+    BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB           BBBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+         8BBBBBBBBBBBBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBB      BBBBBBBBBBBBBBBBBBBBBBBBBBBB 
+                  BBBBBBBBBBBBBBBBBB     BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBBBBBBB 
+                                         BBBBBBBBBBBBBBBBBB   BBBBBBBBBBBBBBB 
+                                             BBBBBBBBBBBBBB   BBBBBBBBB 
+                                                   8BBBBBBB   BBBB 
+                                                          B </pre>
     </div>
 
     <header class="topbar">
@@ -368,7 +367,7 @@ $ddddddddddddddddddÜÚ                 8Ú$Ù   dddddddddddddddddddÙ   dd$$m  
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
           </div>
         </dl>
-        <span class="cache-ver" id="cache-ver">cache v9</span>
+        <span class="cache-ver" id="cache-ver">cache v10</span>
       </section>
 
       <section class="terminal" aria-label="Execution log">
