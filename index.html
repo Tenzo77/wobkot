@@ -270,16 +270,10 @@
           logo.style.fontSize = Math.min(6, Math.max(3, (w - padX * 2 - 32) / 110)) + "px";
         } else {
           var frameH = Math.min(h - padY * 2, (w - padX * 2) / 1.5);
-          var frameW = frameH * 1.5;
-          var lineH = 0.88;
-          var byH = frameH * .65 / (baseLines.length * lineH);
-          var maxCols = 0;
-          for (var i = 0; i < baseLines.length; i++) if (baseLines[i].length > maxCols) maxCols = baseLines[i].length;
-          var byW = (frameW - 56) / (maxCols * 0.6);
-          shell.style.width = frameW + "px";
+          shell.style.width = frameH * 1.5 + "px";
           shell.style.height = frameH + "px";
           shell.style.maxHeight = "100%";
-          logo.style.fontSize = Math.max(4, Math.min(byH, byW)) + "px";
+          logo.style.fontSize = (frameH * .65 / baseLines.length) + "px";
         }
       }
 
@@ -367,7 +361,7 @@
             <span class="counts"><span data-i18n="shortPass">pass</span> <b id="pass-count">0</b> · <span data-i18n="shortFail">fail</span> <b id="fail-count">0</b></span>
           </div>
         </dl>
-        <span class="cache-ver" id="cache-ver">cache v10</span>
+        <span class="cache-ver" id="cache-ver">cache v11</span>
       </section>
 
       <section class="terminal" aria-label="Execution log">

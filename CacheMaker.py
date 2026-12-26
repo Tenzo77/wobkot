@@ -3,7 +3,7 @@ import re
 from datetime import datetime
 
 # Configuration
-CACHE_VERSION = "v10"
+CACHE_VERSION = "v11"
 EXCLUDED_DIRS = {'.venv', '.git', 'noneed'}
 EXCLUDED_EXTENSIONS = {
     '.bat', '.txt', '.exe', '.mp4', '.py', '.bak', '.zip',
@@ -21,15 +21,11 @@ def create_manifest():
     manifest_path = os.path.join(root_dir, OUTPUT_FILE)
     cached_entries = []
 
-    # Walk through all files
     for dirpath, dirnames, filenames in os.walk(root_dir):
-        # Remove excluded directories (modifies the dirnames list in-place)
         dirnames[:] = sorted([d for d in dirnames if d not in EXCLUDED_DIRS])
         for filename in sorted(filenames):
             filepath = os.path.join(dirpath, filename)
             relpath = os.path.relpath(filepath, root_dir)
-
-            # Skip excluded files, extensions and the manifest file itself
             ext = os.path.splitext(filename)[1].lower()
             if (
                 ext in EXCLUDED_EXTENSIONS
@@ -37,22 +33,17 @@ def create_manifest():
                 or filename == OUTPUT_FILE
             ):
                 continue
-
             cached_entries.append(relpath.replace(os.sep, '/'))
 
-    # Sort all relative paths alphabetically (case-insensitive)
     cached_entries.sort(key=lambda s: s.lower())
 
     with open(manifest_path, 'w', encoding='utf-8') as f:
-        # Write header
         f.write("CACHE MANIFEST\n")
         f.write(f"# {CACHE_VERSION}\n")
         f.write(f"# Generated on {datetime.now()}\n\n")
         f.write("CACHE:\n")
         for entry in cached_entries:
             f.write(f"{entry}\n")
-
-        # Write network section
         f.write("\nNETWORK:\n")
         f.write("*\n")
 
